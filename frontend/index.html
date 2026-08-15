@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Pincode Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="postmark" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text x="60" y="38" text-anchor="middle" class="pm-top">BENGALURU</text>
+      <text x="60" y="88" text-anchor="middle" class="pm-bottom">KARNATAKA</text>
+      <text x="60" y="66" text-anchor="middle" class="pm-mid">560</text>
+    </svg>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">India Post &middot; Postal Index Directory</p>
+      <h1>Bangalore Pincode <span>Explorer</span></h1>
+      <p class="tagline">A field guide to the Garden City's postal grid — from Bangalore Cantonment to Electronic City.</p>
+    </div>
+  </header>
+
+  <main class="drawer">
+
+    <section class="catalog-controls" aria-label="Search and filter">
+      <div class="search-slot">
+        <label for="search-input" class="slot-label">Look up</label>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search a pincode or area — e.g. 560034 or Koramangala"
+          autocomplete="off"
+        />
+      </div>
+      <div class="zone-slot">
+        <label class="slot-label">Zone</label>
+        <div id="zone-chips" class="chips" role="group" aria-label="Filter by zone"></div>
+      </div>
+    </section>
+
+    <section class="status-line">
+      <span id="result-count">Loading directory…</span>
+      <span id="api-indicator" class="api-indicator">
+        <span class="dot" id="api-dot"></span>
+        <span id="api-text">connecting to API</span>
+      </span>
+    </section>
+
+    <section id="card-grid" class="card-grid" aria-live="polite">
+      <!-- cards injected by app.js -->
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <div class="stamp-fail">✕</div>
+      <p>No entries match that search.</p>
+      <p class="empty-sub">Try a shorter pincode prefix, or an area name like "Whitefield".</p>
+    </section>
+
+  </main>
+
+  <div id="detail-overlay" class="detail-overlay" hidden>
+    <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-area">
+      <button id="detail-close" class="detail-close" aria-label="Close">×</button>
+      <p class="detail-eyebrow">Entry card</p>
+      <p id="detail-pincode" class="detail-pincode">560000</p>
+      <h2 id="detail-area">Area name</h2>
+      <p class="detail-zone-row">Zone: <span id="detail-zone">—</span></p>
+      <div class="detail-divider"></div>
+      <p class="detail-note">Postal data is a curated reference set. For dispatch-critical use, always confirm with India Post's official directory.</p>
+    </div>
+  </div>
+
+  <footer class="ledger-footer">
+    <p>Bangalore Pincode Explorer — a small full-stack reference tool. Frontend: vanilla JS. Backend: Express API.</p>
+  </footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
